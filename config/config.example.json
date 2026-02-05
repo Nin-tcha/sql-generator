@@ -1,0 +1,9 @@
+{
+  "delimiter": ";",
+  "skillIdStrategy": "monsterTimes100PlusPriority",
+  "statMultiplier": 1.0,
+  "conflictAction": "NOTHING",
+  "transaction": false,
+  "output": "seed.sql",
+  "split": false
+}
