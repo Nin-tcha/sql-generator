@@ -23,7 +23,7 @@ from typing import Any, Dict, List, Set, Tuple
 
 
 REQUIRED_COLUMNS = [
-    "id","name","rarity","element","hp","atk","def","vit",
+    "id","name","rarity","element","hp","atk","def","vit","pictureUrl",
     "skill1_name","skill1_baseDamage","skill1_scalingStat","skill1_scalingRatio","skill1_cooldown",
     "skill2_name","skill2_baseDamage","skill2_scalingStat","skill2_scalingRatio","skill2_cooldown",
     "skill3_name","skill3_baseDamage","skill3_scalingStat","skill3_scalingRatio","skill3_cooldown",
@@ -196,6 +196,8 @@ def build_invocation_sql(rows: List[Dict[str, str]], conflict_action: str) -> st
         rarity = sql_escape(r["rarity"])
         element = sql_escape(r["element"])
 
+        pictureUrl = sql_escape(r["pictureUrl"])
+
         hp = to_int(r["hp"])
         atk = to_int(r["atk"])
         deff = to_int(r["def"])
@@ -204,8 +206,8 @@ def build_invocation_sql(rows: List[Dict[str, str]], conflict_action: str) -> st
         # basehp, baseatk, basedef, basevit
 
         parts.append(
-            "INSERT INTO InvocationDefinition (id, name, rarity, basehp, baseatk, basedef, basevit, element)\n"
-            f"VALUES ({mid}, '{name}', '{rarity}', '{hp}', '{atk}', '{deff}', '{vit}', '{element}')\n"
+            "INSERT INTO InvocationDefinition (id, name, rarity, basehp, baseatk, basedef, basevit, element, pictureUrl)\n"
+            f"VALUES ({mid}, '{name}', '{rarity}', '{hp}', '{atk}', '{deff}', '{vit}', '{element}', '{pictureUrl}')\n"
             f"    ON CONFLICT (id) DO {clause};"
         )
         parts.append("")
