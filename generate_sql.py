@@ -24,9 +24,9 @@ from typing import Any, Dict, List, Set, Tuple
 
 REQUIRED_COLUMNS = [
     "id","name","rarity","element","hp","atk","def","vit","pictureUrl",
-    "skill1_name","skill1_baseDamage","skill1_scalingStat","skill1_scalingRatio","skill1_cooldown",
-    "skill2_name","skill2_baseDamage","skill2_scalingStat","skill2_scalingRatio","skill2_cooldown",
-    "skill3_name","skill3_baseDamage","skill3_scalingStat","skill3_scalingRatio","skill3_cooldown",
+    "skill1_name","skill1_element","skill1_baseDamage","skill1_scalingStat","skill1_scalingRatio","skill1_cooldown",
+    "skill2_name","skill2_element","skill2_baseDamage","skill2_scalingStat","skill2_scalingRatio","skill2_cooldown",
+    "skill3_name","skill3_element","skill3_baseDamage","skill3_scalingStat","skill3_scalingRatio","skill3_cooldown",
 ]
 
 
@@ -261,14 +261,15 @@ def build_skill_sql(
             skill_ids.add(sid)
 
             sname = sql_escape(r[f"skill{skill_index}_name"])
+            selement = sql_escape(r[f"skill{skill_index}_element"])
             cooldown = to_int(r[f"skill{skill_index}_cooldown"])
             base_amount = to_int(r[f"skill{skill_index}_baseDamage"])
             level_ratio = to_float(r[f"skill{skill_index}_scalingRatio"])
             scaling_stat = sql_escape(r[f"skill{skill_index}_scalingStat"])
 
             parts.append(
-                "INSERT INTO SkillDefinition (id, name, priority, cooldown, baseAmount, levelRatio, statMultiplier, scalingStat, monster_definition_id)\n"
-                f"VALUES ({sid}, '{sname}', {prio}, {cooldown}, {base_amount}, {level_ratio:.3f}, {stat_multiplier_default:.3f}, '{scaling_stat}', {mid})\n"
+                "INSERT INTO SkillDefinition (id, name, element, priority, cooldown, baseAmount, levelRatio, statMultiplier, scalingStat, monster_definition_id)\n"
+                f"VALUES ({sid}, '{sname}', '{selement}', {prio}, {cooldown}, {base_amount}, {level_ratio:.3f}, {stat_multiplier_default:.3f}, '{scaling_stat}', {mid})\n"
                 f"    ON CONFLICT (id) DO {clause};"
             )
             parts.append("")
